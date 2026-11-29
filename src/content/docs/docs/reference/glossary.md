@@ -21,7 +21,7 @@ The repeated workflow of starting work, watching status, reading output, answeri
 
 ## Remote UI
 
-Tycho's browser UI for creating, checking, and controlling agent sessions from localhost, local network, or tailnet. It can create the Welcome Sandbox on an empty installation and search, preview, and make guarded plain-text edits inside registered projects. Existing workspaces remain read-only on mobile. It cannot register an arbitrary server path.
+Tycho's browser UI for creating, checking, and controlling agent sessions from localhost, local network, or tailnet. It can create the Welcome Sandbox on an empty installation and search, preview, and make guarded plain-text edits inside registered projects on desktop and mobile. It cannot register an arbitrary server path.
 
 ## Remote Server
 
@@ -37,7 +37,7 @@ The final schema-validated status, summary, inquiry, and attachment payload retu
 
 ## Workspace Browser
 
-The Remote UI view for bounded file search, directory listings, Markdown and image previews, and guarded plain-text editing inside a registered project. Existing workspaces remain read-only on mobile. The server rejects traversal, unsafe symlinks, VCS and generated paths, secret-shaped names or content, binary files, and oversized previews.
+The Remote UI view for bounded file search, directory listings, Markdown and image previews, and guarded plain-text editing inside a registered project, on desktop and mobile. Eligible files — valid UTF-8 plain text that is not a symlink — offer **Edit**; mobile also offers **Delete file** for the same eligible files. The server rejects traversal, unsafe symlinks, VCS and generated paths, secret-shaped names or content, binary files, and oversized previews.
 
 ## Usage Metrics
 

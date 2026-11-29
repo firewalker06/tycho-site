@@ -7,8 +7,8 @@ This path gets you from an empty Tycho installation to one supervised agent sess
 
 ## Requirements
 
-- v0.16.0 Homebrew bottles are published for macOS Tahoe on Apple Silicon (`arm64_tahoe`) and Linux x86_64 (`x86_64_linux`). See the [v0.16.0 Homebrew release](https://github.com/firewalker06/homebrew-tycho/releases/tag/tycho-0.16.0). No Sequoia or Intel macOS bottle is published for v0.16.0.
-- Intel macOS: v0.11.0 is the final bottle. Use a source install for v0.16.0.
+- v0.17.0 Homebrew bottles are published for macOS Tahoe on Apple Silicon (`arm64_tahoe`) and Linux x86_64 (`x86_64_linux`). See the [v0.17.0 Homebrew release](https://github.com/firewalker06/homebrew-tycho/releases/tag/tycho-0.17.0). No Sequoia or Intel macOS bottle is published for v0.17.0.
+- Intel macOS: v0.11.0 is the final bottle. Use a source install for v0.17.0.
 - For a source install: Ruby 4.0.9 or newer, Bundler, Git, Go, native build tools, and Bash 5 or newer on `PATH`. Source installs also work in Linux-style environments and Windows 11 through WSL2.
 - At least one installed and authenticated coding-agent CLI: Codex, Claude, OpenCode, Pi, or a compatible custom harness profile.
 
@@ -16,16 +16,16 @@ On macOS 15 (Sequoia) or other platforms without a published bottle, use [Instal
 
 ## Install with Homebrew
 
-On macOS Tahoe with Apple Silicon or Linux x86_64, install the [published v0.16.0 bottle](https://github.com/firewalker06/homebrew-tycho/releases/tag/tycho-0.16.0) with:
+On macOS Tahoe with Apple Silicon or Linux x86_64, install the [published v0.17.0 bottle](https://github.com/firewalker06/homebrew-tycho/releases/tag/tycho-0.17.0) with:
 
 ```bash
 brew tap firewalker06/tycho
 brew install tycho
 ```
 
-Before an upgrade to v0.16.0, stop all TUI, server, scheduler, and other writers together. Back up the complete logs directory. Queue storage migrates on first lifecycle load. Do not run an older writer against migrated state. See the [upgrade and recovery guide](https://github.com/firewalker06/tycho/blob/v0.16.0/docs/UPGRADING.md#0160).
+**Upgrading from a release before v0.16.0?** Prepare before you update: stop all TUI, Remote server, scheduler, and other queue writers together, then back up the complete logs directory. `tycho update` can restart services, and the first lifecycle load after upgrading migrates queue storage automatically — do this preparation first so that migration has a clean, complete backup to work from. Never run an older writer against migrated state, restore only one state file, or delete the queue store to retry. A downgrade needs a coordinated restore of the complete pre-upgrade backup. Existing sessions, credentials, schedules, and attachments are retained. For a **source install**, also run `bundle install` to resolve the `chunky_png` and `fiddle` dependencies v0.16.0 added, before upgrading; Homebrew installs do not need this step. See the [v0.16.0 release notes](https://github.com/firewalker06/tycho/releases/tag/v0.16.0) and [upgrade guide](https://github.com/firewalker06/tycho/blob/v0.16.0/docs/UPGRADING.md#0160).
 
-Existing Homebrew users can then upgrade with:
+With shutdown and backup complete (if applicable), upgrade with:
 
 ```bash
 tycho update
@@ -33,7 +33,7 @@ tycho update
 
 `tycho update` is for Homebrew installs and safely restarts any running local Remote UI server or scheduler daemon. Source checkouts update with Git; rerun `bin/setup` if its dependency check asks you to.
 
-After installing or upgrading, verify that `tycho --version` reports `0.16.0`:
+After installing or upgrading, verify that `tycho --version` reports `0.17.0`:
 
 ```bash
 tycho --version
@@ -43,16 +43,15 @@ tycho project list
 tycho schedule list
 ```
 
-v0.16.0 requires Ruby 4.0.9 or newer. Run `bundle install` for the new `chunky_png` and `fiddle` dependencies. It adds Focus, native DeepSeek Harness support, project creation and deletion in Remote UI, schedule archives, and custom themes and backdrops. See the [v0.16.0 release notes](https://github.com/firewalker06/tycho/releases/tag/v0.16.0) and [upgrade guide](https://github.com/firewalker06/tycho/blob/v0.16.0/docs/UPGRADING.md#0160).
+v0.17.0 requires Ruby 4.0.9 or newer, the same as v0.16.0. It adds no new gem dependency or persisted data format change, so no manual state conversion is needed beyond the v0.16.0 queue migration above. It expands Focus with editable groups, items, and file attachments, improves delegated-agent management and allows concurrent agents in one workspace, and adds Remote UI side conversations, in-panel editors, and mobile composer improvements. See the [v0.17.0 release notes](https://github.com/firewalker06/tycho/releases/tag/v0.17.0) and [upgrade guide](https://github.com/firewalker06/tycho/blob/v0.17.0/docs/UPGRADING.md#0170).
 
-Before upgrading, stop all TUI, server, scheduler, and other writers together. Back up the complete logs directory. Queue storage migrates automatically on first lifecycle load. Never run an older writer against migrated state, restore only one state file, or delete the queue store to retry. A downgrade needs a coordinated restore of the complete pre-upgrade backup. Existing sessions, credentials, schedules, and attachments are retained.
 Projects must be created explicitly: use `tycho project create my-project [options]`. Use `tycho project show my-project` to inspect one. If you upgrade from a release before v0.13.0, update each Tycho-owned skill in **Settings → Skills**, then restart its harness if needed. Tycho will not overwrite an unmarked or locally changed skill.
 
 Existing custom profiles remain supported. New profiles can use the `codex`, `claude`, `opencode`, `pi`, or `dsh` adapter. The built-in keys `agy` and `dsh` are reserved; rename a conflicting custom profile. Remove automation that calls the removed `tycho github login`, `tycho github status`, or `tycho github logout` commands. Read-only agent pull-request diffs use an authenticated local `gh` CLI.
 
 v0.14.1 requires Ruby 4.0.9 or newer and added the optional `quick_agent.default_project_key` setting. It groups delegated agents under their parents in the Agents list and shows harness marks beside harness names. No manual data migration was required. See the [v0.14.1 release notes](https://github.com/firewalker06/tycho/releases/tag/v0.14.1) and [upgrade guide](https://github.com/firewalker06/tycho/blob/v0.14.1/docs/UPGRADING.md#0141).
 
-v0.14.0 adds the local offline `tycho harness list` catalog, inquiry draft persistence, and improved Summary attachment previews. Context replacement transfers recurring schedule ownership and archives the source at its safe lifecycle point. Manual archive has different queue and inquiry outcomes; read [Agent Session Lifecycle](/docs/concept/lifecycle/#context-pressure-and-handoffs) before using it. No manual data migration or credential reset is required. The old experimental FRED automation and configuration remain removed; v0.16.0 uses FRED only as a Now empty-state mascot.
+v0.14.0 adds the local offline `tycho harness list` catalog, inquiry draft persistence, and improved Summary attachment previews. Context replacement transfers recurring schedule ownership and archives the source at its safe lifecycle point. Manual archive has different queue and inquiry outcomes; read [Agent Session Lifecycle](/docs/concept/lifecycle/#context-pressure-and-handoffs) before using it. No manual data migration or credential reset is required. The old experimental FRED automation and configuration remain removed; FRED is used only as a Now empty-state mascot.
 
 Use `tycho serve restart` and `tycho schedule restart` in automation. The old `tycho restart` and `tycho schedule reload` forms are deprecated. `tycho metrics backfill` no longer runs; use `tycho metrics query`. See the [v0.14.0 release notes](https://github.com/firewalker06/tycho/releases/tag/v0.14.0) and [CLI compatibility notes](/docs/reference/#removed-and-deprecated-commands).
 
@@ -61,7 +60,7 @@ Use `tycho serve restart` and `tycho schedule restart` in automation. The old `t
 Use a source checkout when you want to contribute or Homebrew is not suitable. On macOS, put Bash 5 or newer on `PATH` first: the released setup script fails with the default Bash 3.2 when no profile is selected. WSL2 users run the commands inside their Linux distribution.
 
 ```bash
-git clone --branch v0.16.0 https://github.com/firewalker06/tycho.git
+git clone --branch v0.17.0 https://github.com/firewalker06/tycho.git
 cd tycho
 bin/setup --check
 bin/setup
@@ -182,7 +181,7 @@ See the [CLI Reference](/docs/reference/) for project update and archive command
 
 ### From Remote UI
 
-Use **New project** to create a project under the Tycho server user's home. The server checks directory ownership, permissions, ACLs, and the local filesystem. Rejected forms keep your input. Exact request retries prevent duplicate registration. This boundary trusts same-user and root processes. Use the CLI to register an existing path outside this browser creation flow. See [project creation](https://github.com/firewalker06/tycho/blob/v0.16.0/docs/REMOTE_SERVER.md#manual-project-creation).
+Use **New project** to create a project under the Tycho server user's home. The server checks directory ownership, permissions, ACLs, and the local filesystem. Rejected forms keep your input. Exact request retries prevent duplicate registration. This boundary trusts same-user and root processes. Use the CLI to register an existing path outside this browser creation flow. See [project creation](https://github.com/firewalker06/tycho/blob/v0.17.0/docs/REMOTE_SERVER.md#manual-project-creation).
 
 Open the project's **Files** view to search and browse bounded listings, preview supported text files, and make guarded plain-text edits. It stays inside the registered project and excludes sensitive, generated, binary, oversized, and unsafe paths. See [Projects and Agents](/docs/configuration/#inspect-a-project-workspace) for the boundary.
 

@@ -36,13 +36,13 @@ The agent switcher follows the same ordering and status cues as the Agents view.
 
 ### Recover uncertain sends
 
-Tycho confirms accepted messages with a small receipt. An exact retry uses the same request ID, so it does not add a second message after acceptance. If delivery is uncertain, use **Retry** or **Cancel retry**. Cancel stops browser retries across tabs that share browser storage; it does not remove work the server accepted. Inquiry answers keep their fields, feedback, and files while Tycho retries or restores the response. See [inquiry answer recovery](https://github.com/firewalker06/tycho/blob/v0.16.0/docs/INQUIRY_ANSWER_RECOVERY.md) for limits.
+Tycho confirms accepted messages with a small receipt. An exact retry uses the same request ID, so it does not add a second message after acceptance. If delivery is uncertain, use **Retry** or **Cancel retry**. Cancel stops browser retries across tabs that share browser storage; it does not remove work the server accepted. Inquiry answers keep their fields, feedback, and files while Tycho retries or restores the response. See [inquiry answer recovery](https://github.com/firewalker06/tycho/blob/v0.17.0/docs/INQUIRY_ANSWER_RECOVERY.md) for limits.
 
 ### Appearance
 
 Choose Dark, Light, or System in **Settings → Configuration → Appearance**. Select independent palettes for Dark and Light; Dracula and Nord remain the defaults. System follows the OS. Use the Themes gallery to import, update, share, or remove custom JSON palettes.
 
-Choose bundled photo themes, vector scenes, or uploaded backdrops. Still and slow motion are available; reduced motion stops drift. Browser upload converts JPEG and WebP to PNG in a bounded server library. Palette selection and image adjustments belong to each browser. Existing browser-only images stay private until **Upload local image** is selected. Portable palette JSON contains no image references. See [appearance and image limits](https://github.com/firewalker06/tycho/blob/v0.16.0/docs/REMOTE_UI_APPEARANCE.md).
+Choose bundled photo themes, vector scenes, or uploaded backdrops. Still and slow motion are available; reduced motion stops drift. Browser upload converts JPEG and WebP to PNG in a bounded server library. Palette selection and image adjustments belong to each browser. Existing browser-only images stay private until **Upload local image** is selected. Portable palette JSON contains no image references. See [appearance and image limits](https://github.com/firewalker06/tycho/blob/v0.17.0/docs/REMOTE_UI_APPEARANCE.md).
 
 ### Keep current work in Focus
 
@@ -50,7 +50,7 @@ Focus is a saved current-state document beside Conversation. Use it for next act
 
 ## Browse a Project Safely
 
-Each registered project has a **Files** view. Search files, preview Markdown and images, and use guarded plain-text editing on desktop where available; existing workspaces remain read-only on mobile. The server accepts relative paths inside that project and rejects traversal, unsafe symlinks, VCS and generated directories, secret-shaped names or content, binary files, and oversized previews. This boundary protects browsing and editing; it does not restrict what a launched harness can access. Review [Harnesses](/docs/configuration/harnesses/#harness-and-workspace-safety) before running an agent.
+Each registered project has a **Files** view. Search files, preview Markdown and images, and make guarded plain-text edits on desktop and mobile. Eligible files — valid UTF-8 plain text, not a symlink — show an **Edit** control; mobile also exposes **Delete file** for the same eligible files through its file-actions menu. The server accepts relative paths inside that project and rejects traversal, unsafe symlinks, VCS and generated directories, secret-shaped names or content, binary files, and oversized previews. This boundary protects browsing and editing; it does not restrict what a launched harness can access. Review [Harnesses](/docs/configuration/harnesses/#harness-and-workspace-safety) before running an agent.
 
 ## Recover Queued Work
 
@@ -75,7 +75,7 @@ When Tailscale is available, `tycho serve` can auto-bind to its IPv4 address and
 
 ### Serve diagnostics
 
-Authenticated server diagnostics report admission, worker use, store-lock waits, route time, and response writes. See [serve diagnostics](https://github.com/firewalker06/tycho/blob/v0.16.0/docs/SERVE_DIAGNOSTICS.md). The optional Interaction Profiler is a separate tool; see its [guide](https://github.com/firewalker06/tycho/blob/v0.16.0/docs/REMOTE_UI_INTERACTION_PROFILER.md).
+Authenticated server diagnostics report admission, worker use, store-lock waits, route time, and response writes. See [serve diagnostics](https://github.com/firewalker06/tycho/blob/v0.17.0/docs/SERVE_DIAGNOSTICS.md). The optional Interaction Profiler is a separate tool; see its [guide](https://github.com/firewalker06/tycho/blob/v0.17.0/docs/REMOTE_UI_INTERACTION_PROFILER.md).
 
 ## Notification Evidence
 

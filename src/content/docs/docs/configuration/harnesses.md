@@ -40,7 +40,7 @@ Older Pi versions that emit only `agent_end` are unsupported. Restricted Pi mode
 
 ## Experimental agy
 
-Tycho includes native support for the Antigravity CLI (`agy`), including conversation resume, structured results, model discovery, and skill installation. It is experimental. Authentication status and sandbox isolation are not verified. Do not use it in production. The name `agy` is reserved; rename a custom profile that uses this key. See [agy support and limits](https://github.com/firewalker06/tycho/blob/v0.16.0/docs/AGY.md).
+Tycho includes native support for the Antigravity CLI (`agy`), including conversation resume, structured results, model discovery, and skill installation. It is experimental. Authentication status and sandbox isolation are not verified. Do not use it in production. The name `agy` is reserved; rename a custom profile that uses this key. See [agy support and limits](https://github.com/firewalker06/tycho/blob/v0.17.0/docs/AGY.md).
 
 Tycho ignores saved reasoning effort for agy. It sends no effort flag, so agy uses its native default.
 
@@ -48,7 +48,7 @@ Tycho ignores saved reasoning effort for agy. It sends no effort flag, so agy us
 
 The native `dsh` adapter targets developer-preview `@deepseek-ai/dsh` 0.2.2-rc.1 and needs Node.js 24.9.0 or newer. It uses stdin prompts, JSON events, native session resume, structured-result validation and correction, and an offline model catalog. Custom profiles can use `adapter: dsh` with stdin transport.
 
-Authentication readiness remains unknown. Model discovery does not prove account access. Tycho does not certify native sandbox confinement. Interactive terminal chat, Tycho skill installation, and the typed sleep circuit breaker are unsupported for dsh. See [DeepSeek setup and limits](https://github.com/firewalker06/tycho/blob/v0.16.0/docs/DEEPSEEK.md).
+Authentication readiness remains unknown. Model discovery does not prove account access. Tycho does not certify native sandbox confinement. Interactive terminal chat, Tycho skill installation, and the typed sleep circuit breaker are unsupported for dsh. See [DeepSeek setup and limits](https://github.com/firewalker06/tycho/blob/v0.17.0/docs/DEEPSEEK.md).
 
 ## Custom Prompt Transport
 
@@ -60,7 +60,7 @@ prompt_transport:
   mode: argv
 ```
 
-Version 1 also supports `stdin` and private `file` transport. `argv` keeps operating-system argument limits and exposes prompt text in the process arguments. See [custom harness transport](https://github.com/firewalker06/tycho/blob/v0.16.0/docs/CUSTOM_HARNESSES.md#migration).
+Version 1 also supports `stdin` and private `file` transport. `argv` keeps operating-system argument limits and exposes prompt text in the process arguments. See [custom harness transport](https://github.com/firewalker06/tycho/blob/v0.17.0/docs/CUSTOM_HARNESSES.md#migration).
 
 ## Inspect Local Model and Reasoning Catalogs
 
