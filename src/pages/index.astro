@@ -4,8 +4,8 @@ import DeviceFrame from '../components/DeviceFrame.astro';
 import CommandBlock from '../components/CommandBlock.astro';
 import StepScreenshot from '../components/StepScreenshot.astro';
 
-const desktopScreenshot = '/assets/quickstart-watch-v0.16.0.png';
-const desktopScreenshotAlt = 'Tycho Remote UI showing agent sessions with active work, completed results, and sessions that need input.';
+const desktopScreenshot = '/assets/quickstart-watch-v0.17.0.png';
+const desktopScreenshotAlt = 'Tycho Remote UI showing agent sessions grouped by project, with active work, completed results, and sessions that need input.';
 
 const workflows = [
 	{
@@ -25,14 +25,14 @@ const workflows = [
 	{
 		label: 'Answer',
 		title: 'Answer a question or send a follow-up.',
-		image: '/assets/quickstart-answer-v0.16.0.png',
-		alt: 'Tycho Remote UI showing the Checkout rollout session waiting for a rollout-window decision.',
+		image: '/assets/quickstart-answer-v0.17.0.png',
+		alt: 'Tycho Remote UI showing the Checkout rollout session, with Focus/Summary/PRs tabs, waiting for a rollout-window decision.',
 	},
 	{
 		label: 'Resume',
 		title: 'Resume a session or run it again.',
-		image: '/assets/quickstart-resume-v0.16.0.png',
-		alt: 'Tycho Remote UI showing a completed Accessibility audit run and the composer for a follow-up.',
+		image: '/assets/quickstart-resume-v0.17.0.png',
+		alt: 'Tycho Remote UI showing a completed Accessibility audit run, with Focus/Summary/PRs tabs, and the composer for a follow-up.',
 	},
 ];
 
@@ -115,14 +115,14 @@ const changelogUrl = 'https://github.com/firewalker06/tycho/releases';
 						device="laptop"
 						src={desktopScreenshot}
 						alt={desktopScreenshotAlt}
-						width={1920}
-						height={1200}
+						width={1440}
+						height={900}
 						loading="eager"
 					/>
 					<DeviceFrame
 						device="phone"
-						src="/assets/remote-mobile-agents-v0.16.0.png"
-						alt="Tycho Remote UI on a phone showing nine agent sessions in a filterable list."
+						src="/assets/remote-mobile-agents-v0.17.0.png"
+						alt="Tycho Remote UI on a phone showing nine agent sessions grouped by project."
 						width={780}
 						height={1688}
 						loading="eager"

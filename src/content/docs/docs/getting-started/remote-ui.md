@@ -50,7 +50,7 @@ Focus is a saved current-state document beside Conversation. Use it for next act
 
 ## Browse a Project Safely
 
-Each registered project has a **Files** view. Search files, preview Markdown and images, and use guarded plain-text editing on desktop where available; existing workspaces remain read-only on mobile. The server accepts relative paths inside that project and rejects traversal, unsafe symlinks, VCS and generated directories, secret-shaped names or content, binary files, and oversized previews. This boundary protects browsing and editing; it does not restrict what a launched harness can access. Review [Harnesses](/docs/configuration/harnesses/#harness-and-workspace-safety) before running an agent.
+Each registered project has a **Files** view. Search files, preview Markdown and images, and make guarded plain-text edits on desktop and mobile. Eligible files — valid UTF-8 plain text, not a symlink — show an **Edit** control; mobile also exposes **Delete file** for the same eligible files through its file-actions menu. The server accepts relative paths inside that project and rejects traversal, unsafe symlinks, VCS and generated directories, secret-shaped names or content, binary files, and oversized previews. This boundary protects browsing and editing; it does not restrict what a launched harness can access. Review [Harnesses](/docs/configuration/harnesses/#harness-and-workspace-safety) before running an agent.
 
 ## Recover Queued Work
 

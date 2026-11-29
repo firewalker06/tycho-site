@@ -23,7 +23,9 @@ brew tap firewalker06/tycho
 brew install tycho
 ```
 
-Existing Homebrew users can then upgrade with:
+**Upgrading from a release before v0.16.0?** Prepare before you update: stop all TUI, Remote server, scheduler, and other queue writers together, then back up the complete logs directory. `tycho update` can restart services, and the first lifecycle load after upgrading migrates queue storage automatically — do this preparation first so that migration has a clean, complete backup to work from. Never run an older writer against migrated state, restore only one state file, or delete the queue store to retry. A downgrade needs a coordinated restore of the complete pre-upgrade backup. Existing sessions, credentials, schedules, and attachments are retained. For a **source install**, also run `bundle install` to resolve the `chunky_png` and `fiddle` dependencies v0.16.0 added, before upgrading; Homebrew installs do not need this step. See the [v0.16.0 release notes](https://github.com/firewalker06/tycho/releases/tag/v0.16.0) and [upgrade guide](https://github.com/firewalker06/tycho/blob/v0.16.0/docs/UPGRADING.md#0160).
+
+With shutdown and backup complete (if applicable), upgrade with:
 
 ```bash
 tycho update
@@ -41,9 +43,7 @@ tycho project list
 tycho schedule list
 ```
 
-v0.17.0 requires Ruby 4.0.9 or newer, the same as v0.16.0. It adds no new gem dependency or persisted data format change, so no manual state conversion is needed. It expands Focus with editable groups, items, and file attachments, improves delegated-agent management and allows concurrent agents in one workspace, and adds Remote UI side conversations, in-panel editors, and mobile composer improvements. See the [v0.17.0 release notes](https://github.com/firewalker06/tycho/releases/tag/v0.17.0) and [upgrade guide](https://github.com/firewalker06/tycho/blob/v0.17.0/docs/UPGRADING.md#0170).
-
-v0.16.0 required Ruby 4.0.9 or newer. Upgrading from a release before v0.16.0: run `bundle install` for the `chunky_png` and `fiddle` dependencies it added, and stop all TUI, server, scheduler, and other writers together before upgrading. Back up the complete logs directory. Queue storage migrates automatically on first lifecycle load. Never run an older writer against migrated state, restore only one state file, or delete the queue store to retry. A downgrade needs a coordinated restore of the complete pre-upgrade backup. Existing sessions, credentials, schedules, and attachments are retained. See the [v0.16.0 release notes](https://github.com/firewalker06/tycho/releases/tag/v0.16.0) and [upgrade guide](https://github.com/firewalker06/tycho/blob/v0.16.0/docs/UPGRADING.md#0160).
+v0.17.0 requires Ruby 4.0.9 or newer, the same as v0.16.0. It adds no new gem dependency or persisted data format change, so no manual state conversion is needed beyond the v0.16.0 queue migration above. It expands Focus with editable groups, items, and file attachments, improves delegated-agent management and allows concurrent agents in one workspace, and adds Remote UI side conversations, in-panel editors, and mobile composer improvements. See the [v0.17.0 release notes](https://github.com/firewalker06/tycho/releases/tag/v0.17.0) and [upgrade guide](https://github.com/firewalker06/tycho/blob/v0.17.0/docs/UPGRADING.md#0170).
 
 Projects must be created explicitly: use `tycho project create my-project [options]`. Use `tycho project show my-project` to inspect one. If you upgrade from a release before v0.13.0, update each Tycho-owned skill in **Settings → Skills**, then restart its harness if needed. Tycho will not overwrite an unmarked or locally changed skill.
 
