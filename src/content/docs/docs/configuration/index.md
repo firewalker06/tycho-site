@@ -120,4 +120,4 @@ See [Harnesses](/docs/configuration/harnesses/#structured-result-validation) for
 
 ## Delete a Project
 
-In **Edit project → Danger zone**, type the project key and confirm deletion. A background job saves progress and offers explicit retry. Default deletion stops and archives sessions and identified logs. Optional permanent removal deletes identified archives. Workspace files stay on disk. Remove every schedule reference first, including archived schedules. See [project deletion and recovery](https://github.com/firewalker06/tycho/blob/v0.16.0/docs/PROJECT_DELETION.md).
+In **Edit project → Danger zone**, type the project key and confirm deletion. A background job saves progress and offers explicit retry. Default deletion stops and archives sessions and identified logs. Optional permanent removal deletes identified archives. Workspace files stay on disk. Remove every schedule reference first, including archived schedules. See [project deletion and recovery](https://github.com/firewalker06/tycho/blob/v0.17.0/docs/PROJECT_DELETION.md).

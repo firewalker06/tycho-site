@@ -38,10 +38,10 @@ const workflows = [
 
 const title = 'Tycho - Supervise coding agents.';
 const description = 'Tycho helps you see which agent sessions deserve your attention.';
-const ogImageAlt = 'Tycho v0.16.0 with agent sessions on a laptop and phone.';
+const ogImageAlt = 'Tycho v0.17.0 with agent sessions on a laptop and phone.';
 const canonicalUrl = 'https://usetycho.com/';
 const ogImage = 'https://usetycho.com/og-image.png';
-const currentVersion = 'v0.16.0';
+const currentVersion = 'v0.17.0';
 const currentReleaseUrl = `https://github.com/firewalker06/tycho/releases/tag/${currentVersion}`;
 const changelogUrl = 'https://github.com/firewalker06/tycho/releases';
 ---
@@ -154,7 +154,7 @@ const changelogUrl = 'https://github.com/firewalker06/tycho/releases';
 					</section>
 					<section class="install-panel" id="install-panel-windows" role="tabpanel" aria-labelledby="install-tab-windows" tabindex="0" hidden>
 						<p>Install the <a href="/docs/getting-started/#requirements">source requirements</a> inside WSL2 first. Run these commands in your Linux terminal.</p>
-						<CommandBlock label="WSL2 source install and start" command={'git clone --branch v0.16.0 \\\n  https://github.com/firewalker06/tycho.git\ncd tycho\nbin/setup --check\nbin/setup\nbin/tycho --version\nbin/tycho serve \\\n  --host 127.0.0.1 \\\n  --port 7373'} />
+						<CommandBlock label="WSL2 source install and start" command={'git clone --branch v0.17.0 \\\n  https://github.com/firewalker06/tycho.git\ncd tycho\nbin/setup --check\nbin/setup\nbin/tycho --version\nbin/tycho serve \\\n  --host 127.0.0.1 \\\n  --port 7373'} />
 					</section>
 				</tycho-tabs>
 				<tycho-tabs class="first-agent-steps">
@@ -167,20 +167,20 @@ const changelogUrl = 'https://github.com/firewalker06/tycho/releases';
 					<div class="step-panels">
 						<section id="step-panel-browser" class="step-panel" role="tabpanel" aria-labelledby="step-tab-browser" tabindex="0">
 							<p>Keep the terminal open and visit <a href="http://127.0.0.1:7373">127.0.0.1:7373</a> in your browser.</p>
-							<StepScreenshot step="browser" alt="Tycho v0.16.0 first-run setup instructions and Create Welcome Sandbox button." />
+							<StepScreenshot step="browser" alt="Tycho first-run setup instructions and Create Welcome Sandbox button." />
 						</section>
 						<section id="step-panel-welcome" class="step-panel" role="tabpanel" aria-labelledby="step-tab-welcome" tabindex="0" hidden>
 							<p>Select <strong>Create Welcome Sandbox</strong>, or open the existing project.</p>
-							<StepScreenshot step="welcome" alt="The built-in Welcome Sandbox project in Tycho v0.16.0, with its New agent button." />
+							<StepScreenshot step="welcome" alt="The built-in Welcome Sandbox project in Tycho, with its New agent button." />
 						</section>
 						<section id="step-panel-harness" class="step-panel" role="tabpanel" aria-labelledby="step-tab-harness" tabindex="0" hidden>
 							<p>Choose <strong>New agent</strong>. In <strong>Options</strong>, open <strong>Advanced</strong> and select your signed-in harness.</p>
-							<StepScreenshot step="harness" alt="The Harness field in Tycho v0.16.0 with Codex selected." />
+							<StepScreenshot step="harness" alt="The Harness field in Tycho with Codex selected." />
 						</section>
 						<section id="step-panel-prompt" class="step-panel" role="tabpanel" aria-labelledby="step-tab-prompt" tabindex="0" hidden>
 							<p>Enter a prompt and select <strong>Create and Run</strong>.</p>
 							<CommandBlock label="Starter prompt" command="Read README.md and notes.md. Add one practical next step to notes.md, then summarize the change." />
-							<StepScreenshot step="prompt" alt="Tycho v0.16.0 New agent form with the starter prompt and Create and Run button." />
+							<StepScreenshot step="prompt" alt="Tycho New agent form with the starter prompt and Create and Run button." />
 						</section>
 					</div>
 				</tycho-tabs>

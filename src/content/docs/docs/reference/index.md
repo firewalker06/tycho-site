@@ -1,9 +1,9 @@
 ---
 title: CLI Reference
-description: Tycho v0.16.0 commands, recovery controls, server diagnostics, and compatibility notes.
+description: Tycho v0.17.0 commands, recovery controls, server diagnostics, and compatibility notes.
 ---
 
-This reference describes [Tycho v0.16.0](https://github.com/firewalker06/tycho/releases/tag/v0.16.0), released at commit [ec3cbd49a3f5ba58f9ec6b83b505328955c3ae3c](https://github.com/firewalker06/tycho/commit/ec3cbd49a3f5ba58f9ec6b83b505328955c3ae3c). Command forms were checked against the exact release tag. Run `tycho <group> <command> --help` for registered command options; the top-level help omits some registered commands. In this release, `serve restart --help` prints usage but exits with an error, and deprecated `restart --help` rejects the argument. Use the documented forms below.
+This reference describes [Tycho v0.17.0](https://github.com/firewalker06/tycho/releases/tag/v0.17.0), released at commit [b96d67e62a8e9d40b9bc84b4b68caac83571d432](https://github.com/firewalker06/tycho/commit/b96d67e62a8e9d40b9bc84b4b68caac83571d432). Command forms were checked against the exact release tag; the registered command set is unchanged since v0.16.0. Run `tycho <group> <command> --help` for registered command options; the top-level help omits some registered commands. In this release, `serve restart --help` prints usage but exits with an error, and deprecated `restart --help` rejects the argument. Use the documented forms below.
 
 ## General Commands
 
@@ -103,7 +103,7 @@ tycho agent focus <agent-key> --file /absolute/path/focus.json --revision 0 --js
 tycho agent focus <agent-key> --server vps --json
 ```
 
-Focus stores current actions separately from Summary and Conversation. Read it first, preserve unrelated items, then replace it with the returned revision. The input file contains the sections array. A stale different write fails; an exact retry is safe. An empty array clears Focus. Archive keeps its history; clones start empty. File links must refer to existing agent attachments. See [Focus format and limits](https://github.com/firewalker06/tycho/blob/v0.16.0/docs/AGENT_FOCUS.md).
+Focus stores current actions separately from Summary and Conversation. Read it first, preserve unrelated items, then replace it with the returned revision. The input file contains the sections array. A stale different write fails; an exact retry is safe. An empty array clears Focus. Archive keeps its history; clones start empty. File links must refer to existing agent attachments. See [Focus format and limits](https://github.com/firewalker06/tycho/blob/v0.17.0/docs/AGENT_FOCUS.md).
 
 ## Backdrop Images
 
@@ -113,7 +113,7 @@ tycho appearance images upload scene /absolute/path/scene.png --name "Scene"
 tycho appearance images remove scene --server vps --json
 ```
 
-These commands manage the server's shared PNG image library. Upload does not select an image in the browser. Each command supports `--server` and `--json`. See [appearance limits](https://github.com/firewalker06/tycho/blob/v0.16.0/docs/REMOTE_UI_APPEARANCE.md).
+These commands manage the server's shared PNG image library. Upload does not select an image in the browser. Each command supports `--server` and `--json`. See [appearance limits](https://github.com/firewalker06/tycho/blob/v0.17.0/docs/REMOTE_UI_APPEARANCE.md).
 
 ## Schedules
 
@@ -241,7 +241,7 @@ tycho queue-work cleanup-migrations
 tycho queue-work cleanup-migrations --apply
 ```
 
-This local-only command reports eligible empty migration audit receipts by default. `--apply` retains 100 and removes at most 1,000 per call. Queue records and completion evidence stay intact. Use `--apply` only with explicit operator approval for the target store. This command does not accept `--server` or `--json`. See [receipt retention](https://github.com/firewalker06/tycho/blob/v0.16.0/docs/QUEUE_MIGRATION_RETENTION.md).
+This local-only command reports eligible empty migration audit receipts by default. `--apply` retains 100 and removes at most 1,000 per call. Queue records and completion evidence stay intact. Use `--apply` only with explicit operator approval for the target store. This command does not accept `--server` or `--json`. See [receipt retention](https://github.com/firewalker06/tycho/blob/v0.17.0/docs/QUEUE_MIGRATION_RETENTION.md).
 
 ## Pull-Request Diff Catalogs
 
@@ -273,4 +273,4 @@ These commands are local-only. Backups lists validated rolling snapshots with ti
 | `tycho metrics backfill` | Deprecated and no longer runs; use `tycho metrics query`. |
 | `tycho debug claude [--run-agent]` | Deprecated; use `tycho doctor --claude [--run-agent]`. |
 
-The old FRED automation and its experimental configuration were removed in v0.12.0. Legacy records stay hidden. Do not add it to new configurations. The FRED mascot expressions in the v0.16.0 Now empty state are separate from that removed automation.
+The old FRED automation and its experimental configuration were removed in v0.12.0. Legacy records stay hidden. Do not add it to new configurations. The FRED mascot expressions in the Now empty state are separate from that removed automation.
